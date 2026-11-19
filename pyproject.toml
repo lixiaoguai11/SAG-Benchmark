@@ -1,0 +1,82 @@
+[project]
+name = "sag-benchmark"
+version = "0.1.0"
+description = "SAG2 and Agentic SAG2 implementations and reproducible retrieval evaluation"
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+authors = [
+    { name = "XG LI" },
+]
+keywords = [
+    "SAG2",
+    "BM25",
+    "retrieval",
+    "RAG",
+    "GraphRAG",
+    "multi-hop",
+    "agentic",
+    "benchmark",
+]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Science/Research",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+    "Operating System :: POSIX :: Linux",
+    "Operating System :: MacOS",
+]
+dependencies = [
+    "aiohttp>=3.9",
+    "jieba==0.42.1",
+    "pyuca==1.2",
+    "python-dotenv>=1.0",
+    "regex>=2024.0",
+    "tiktoken>=0.12",
+]
+
+[project.optional-dependencies]
+# --langfuse-trace 的写侧 SDK。不装也不影响检索与评测，只是不写记录。
+# 钉在 2.x：写侧走 /api/public/ingestion，3.x 起改用 OTLP，服务端要一起升级才能换。
+langfuse = ["langfuse>=2.60,<3"]
+# CRUD 的 LLM judge 要容错解析判分模型返回的 JSON。只跑三个论文数据集时不用装。
+crud = ["json-repair>=0.30", "pydantic>=2.0"]
+# --chunk-policy bge-tokens-v1 要用 BGE 的 BERT WordPiece 词表数 token。默认切法
+# 按字符数切，不装这个也能跑。
+bge = ["tokenizers>=0.20"]
+# DecisionRAG 转换脚本与 enterprise_paper_bm25.py 读 parquet 源文件要用。
+parquet = ["pyarrow>=15"]
+# scripts/enterprise_paper_bm25.py 用：rank_bm25 算 BM25 分数，numpy 做排序，pyarrow 读
+# parquet 源文件。
+paper-bm25 = ["rank-bm25>=0.2.2", "numpy>=1.26", "pyarrow>=15"]
+# --tokenizer anserini 用 Snowball english 做词干化。其余切词档不装这个也能跑。
+stem = ["snowballstemmer>=3.0"]
+# --name-extractor spacy 用 spaCy NER 抽名称短语替代正则。默认 regex 不装这个也能跑。
+# en-core-web-sm 在 PyPI 上没有发行物，需从 GitHub release 的 wheel 安装
+# （HF 镜像的 wheel 文件名 uv 不认）：
+#   pip install https://github.com/explosion/spacy-models/releases/download/en_core_web_sm-3.8.0/en_core_web_sm-3.8.0-py3-none-any.whl
+ner = ["spacy>=3.8,<3.9"]
+
+[dependency-groups]
+dev = ["pytest>=9", "ruff==0.15.12"]
+local = ["torch>=2.6,<3", "transformers>=4.51,<6", "safetensors>=0.4"]
+local-mlx = ["mlx>=0.32; sys_platform == 'darwin' and platform_machine == 'arm64'", "mlx-lm>=0.32; sys_platform == 'darwin' and platform_machine == 'arm64'"]
+
+[tool.uv]
+package = false
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = [".", "scripts"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+include = ["scripts/**/*.py", "tests/**/*.py"]
+
+[tool.ruff.lint]
+select = ["E4", "E7", "E9", "F"]
+ignore = ["E402"]

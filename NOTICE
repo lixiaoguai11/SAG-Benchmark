@@ -1,0 +1,33 @@
+NOTICE
+
+本仓库包含以下第三方材料。本仓库不改变任何第三方材料的许可，各材料的许可与出处以
+其各自上游为准。除 `datasets_enterprise_frozen/` 外，完整语料均按需下载、不随仓库
+提交。
+
+## 随仓库分发的第三方材料
+
+| 名称 | 出处 | 许可 | 是否在库内 | 备注 |
+| --- | --- | --- | --- | --- |
+| bge-large-en-v1.5-vocab.txt | BAAI/bge-large-en-v1.5 的 `vocab.txt`（BERT WordPiece） | MIT | 是，`scripts/assets/` | `--chunk-policy bge-tokens-v1` 数 token 用；sha256 见 `scripts/assets/README.md` |
+| sqlite3.h、sqlite3ext.h | SQLite amalgamation（https://www.sqlite.org/copyright.html） | 公有领域（public domain） | 是，`scripts/native/` | C 扩展编译用 |
+| sag_rank.c | 本仓库 | MIT（随仓库 LICENSE） | 是，`scripts/native/` | 自有代码，非第三方 |
+| scripts/crud_judge/ | 本仓库 | MIT（随仓库 LICENSE） | 是，`scripts/crud_judge/` | 自有代码，含 `quest_answer.txt` 提示词文本 |
+
+## 随仓库冻结的数据
+
+| 名称 | 出处 | 许可 | 是否在库内 | 备注 |
+| --- | --- | --- | --- | --- |
+| datasets_enterprise_frozen/（约 10 MB） | 见其内 `benchmark_source.json`：HF `Bstwpy/rag-scaling-rebuttal-artifacts` @ `e565526a73f1195e59a4055599f3a9fbe50eb67d`，上游 `onyx-dot-app/EnterpriseRAG-Bench` @ `d36685e273713975ee20299bbf1ab64165575b3c` | 以上游 EnterpriseRAG-Bench 的 LICENSE 为准（该 LICENSE 未随本仓库收录） | 是 | 离线复现需要同样字节的输入；发布前须确认有权再分发这 10 MB |
+| datasets_enterprise_frozen/paper_results/ | 见其内 `source.json`：https://github.com/BstWPY/BM25-Wins-at-Scale @ `0626d4f4019c6a04b891b7453dd93a3491999584` | 见该仓库 LICENSE（未随本仓库收录） | 是 | 论文结果对照文件 |
+
+## 按需下载、不随仓库提交的数据
+
+| 名称 | 出处 | 许可 | 是否在库内 |
+| --- | --- | --- | --- |
+| MuSiQue、2WikiMultiHopQA、HotpotQA | HippoRAG 2：HF `osunlp/HippoRAG_2` @ `5ec05b38deecc3318bb432c69865959c56058990` | 各自数据集许可 | 否（下载后落在 `dataset/*.json`，已 gitignore） |
+| EnterpriseRAG-Bench 语料 | HF `onyx-dot-app/EnterpriseRAG-Bench` | 见上游 | 否 |
+| CRUD-RAG | CRUD-RAG 官方数据 | 见上游 | 否 |
+| DecisionRAG 四个数据集（MultiDoc2Dial、ConditionalQA、MTRAG、NaturalQuestions） | 具体上游路径见 `scripts/convert_decisionrag_datasets.py`（MultiDoc2Dial 官方 JSON、ConditionalQA 与 NaturalQuestions 的 DAPR parquet、MTRAG 官方仓库 cloud 切分） | 各自数据集许可 | 否 |
+
+本仓库对这些第三方材料的再分发或引用不构成重新许可；任何以本仓库名义发布这些 10 MB
+冻结数据的人，须自行确认有权再分发。

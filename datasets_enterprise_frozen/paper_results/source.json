@@ -1,0 +1,17 @@
+{
+  "repository": "https://github.com/BstWPY/BM25-Wins-at-Scale",
+  "commit": "0626d4f4019c6a04b891b7453dd93a3491999584",
+  "paths": {
+    "canonical_matrix.csv": "results/judge_official_canonical_20260724/canonical_matrix.csv",
+    "canonical_ci.csv": "results/judge_official_canonical_20260724/canonical_ci.csv",
+    "judge_topk10_allmethods_summary.json": "results/judge_topk10_allmethods_20260725/summary.json",
+    "judge_official.py.txt": "scripts/judge_official.py"
+  },
+  "doc_recall": "retrieved dsids ∩ gold_dsids / gold_dsids, mean over 470 answerable questions; main runs feed TOP_K=5 chunks (CHUNK_SIZE=1200 tokens, o200k_base) per scripts/unified_config.py",
+  "sha256": {
+    "canonical_ci.csv": "23fb3c08f7172fa58f3530f835d285bc29785daae9ae05eb6a2c3b2249f33781",
+    "canonical_matrix.csv": "9f00af03ef376bc581b872d864a5b89219d1c8784210cfc68a4e45c7e51c4d71",
+    "judge_official.py.txt": "00038a3d91f6d667ba2ab0386149a7c47cc63523961166ed325df87ec4f2fd59",
+    "judge_topk10_allmethods_summary.json": "0abfb3d13dfdf2efc8acbc4dacaa588ea0376d9823c3fd9247620a1eb11b817a"
+  }
+}
